@@ -26,6 +26,7 @@ void addContact() {
 
     count++;
     printf("Contact added successfully!\n");
+    printf("New contact saved in the contact list.\n");
 }
 
 void displayContacts() {
