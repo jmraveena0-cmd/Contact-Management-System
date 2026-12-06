@@ -1,0 +1,14 @@
+
+# Compiled programs
+contact
+contact.exe
+
+# Temporary files
+*.tmp
+*.temp
+
+# Log files
+*.log
+
+# Editor files
+.vscode/
