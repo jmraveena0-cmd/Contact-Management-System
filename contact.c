@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
+// Local rebase demonstration
+
 #define MAX 100
 
 struct Contact {
