@@ -20,4 +20,3 @@ A simple command-line Contact Management System developed using C.
 ## Objective
 To develop a simple application for managing contact information while demonstrating essential Git and GitHub operations.
 Remote update demonstration
-Cherry-pick demonstration for Git assignment.
