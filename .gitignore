@@ -12,3 +12,11 @@ contact.exe
 
 # Editor files
 .vscode/
+# Temporary files
+*.tmp
+
+# Log files
+*.log
+
+# Executable files
+*.exe
