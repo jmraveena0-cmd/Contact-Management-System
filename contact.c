@@ -14,6 +14,44 @@ struct Contact {
 struct Contact contacts[MAX];
 int count = 0;
 
+void saveContacts() {
+    FILE *fp = fopen("contacts.txt", "w");
+
+    if (fp == NULL) {
+        printf("Error saving contacts!\n");
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+        fprintf(fp, "%s\n%s\n",
+                contacts[i].name,
+                contacts[i].phone);
+    }
+
+    fclose(fp);
+}
+
+void loadContacts() {
+    FILE *fp = fopen("contacts.txt", "r");
+
+    if (fp == NULL)
+        return;
+
+    count = 0;
+
+    while (count < MAX &&
+           fscanf(fp, " %49[^\n]", contacts[count].name) == 1) {
+
+        if (fscanf(fp, "%14s", contacts[count].phone) != 1)
+            break;
+
+        count++;
+    }
+
+    fclose(fp);
+}
+
+
 void addContact() {
     if (count >= MAX) {
         printf("Contact list is full!\n");
@@ -27,6 +65,7 @@ void addContact() {
     scanf("%14s", contacts[count].phone);
 
     count++;
+    saveContacts();
     printf("Contact added successfully!\n");
     printf("New contact saved in the contact list.\n");
 }
@@ -78,6 +117,7 @@ void updateContact() {
             printf("Enter new phone number: ");
             scanf("%14s", contacts[i].phone);
 
+            saveContacts();
             printf("Phone number updated successfully!\n");
             found = 1;
             break;
@@ -90,6 +130,7 @@ void updateContact() {
 
 int main() {
     int choice;
+     loadContacts();
 
     do {
         printf("\n===== CONTACT MANAGEMENT SYSTEM =====\n");
